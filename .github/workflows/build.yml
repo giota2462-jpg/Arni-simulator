@@ -43,6 +43,11 @@ jobs:
         working-directory: ${{ env.APP_DIR }}
         run: npx cap add android
 
+      - name: App icon
+        working-directory: ${{ env.APP_DIR }}
+        continue-on-error: true
+        run: npx -y @capacitor/assets generate --android
+
       - name: Landscape
         working-directory: ${{ env.APP_DIR }}
         run: sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
